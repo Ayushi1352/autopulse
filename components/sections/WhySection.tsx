@@ -9,7 +9,7 @@ const Point = ({ point, index }: { point: WhyPoint; index: number }) => (
   <li
     data-reveal
     data-reveal-delay={index * 80}
-    className="group flex items-center rounded-2xl border border-[var(--color-border)] bg-[var(--color-white)] p-4 shadow-[0_0.45rem_1.4rem_-0.2rem_rgba(3,10,31,0.2)] transition-transform duration-300 hover:-translate-y-1 sm:p-5 lg:h-[9.625rem] lg:rounded-[1.25rem] lg:p-0 lg:pl-[1.69rem]"
+    className="group flex items-center rounded-2xl border border-[var(--color-border)] bg-[var(--color-white)] p-4 shadow-[0_0.45rem_1.4rem_-0.2rem_var(--color-shadow-card)] transition-transform duration-300 hover:-translate-y-1 sm:p-5 lg:h-[9.625rem] lg:rounded-[1.25rem] lg:p-0 lg:pl-[1.69rem]"
   >
     <span className="grid h-[4.5rem] w-20 shrink-0 place-items-center rounded-xl bg-[var(--color-navy-icon)] text-[var(--color-white)] transition-colors duration-300 group-hover:bg-[var(--color-orange)] lg:h-[6.5rem] lg:w-[7.25rem] lg:rounded-[0.75rem]">
       <Icon name={point.icon} className="size-10 lg:size-[5.1rem]" strokeWidth={1.7} />

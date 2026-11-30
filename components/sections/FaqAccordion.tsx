@@ -17,7 +17,7 @@ export const FaqAccordion = ({ items }: { items: FaqItem[] }) => {
             key={item.id}
             data-reveal
             data-reveal-delay={index * 80}
-            className="overflow-hidden rounded-xl bg-[var(--color-white)] shadow-[0_0.35rem_1.1rem_-0.15rem_rgba(3,10,31,0.2)] lg:rounded-[0.75rem]"
+            className="overflow-hidden rounded-xl bg-[var(--color-white)] shadow-[0_0.35rem_1.1rem_-0.15rem_var(--color-shadow-card)] lg:rounded-[0.75rem]"
           >
             <h3>
               <button

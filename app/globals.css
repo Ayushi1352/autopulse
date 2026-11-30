@@ -62,6 +62,9 @@
 
   /* Shadows */
   --color-shadow-strong: rgba(3, 10, 31, 0.16);
+  /* the soft shadow under the white cards (why-us, FAQ, testimonials) */
+  --color-shadow-card: rgba(3, 10, 31, 0.2);
+  --color-shadow-card-soft: rgba(3, 10, 31, 0.18);
   --color-shadow-orange: rgba(254, 90, 2, 0.35);
   --color-overlay-menu: rgba(3, 10, 31, 0.45);
 }

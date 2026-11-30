@@ -24,7 +24,7 @@ const Card = ({ item, ratingLabel, featured, className = "" }: CardProps) => (
     className={`relative flex-col rounded-[1.75rem] px-6 pb-7 sm:px-8 lg:rounded-[1.875rem] lg:pb-[2.3rem] lg:pl-[3.31rem] lg:pr-[2rem] ${
       featured
         ? "border-b-[0.6rem] border-[var(--color-orange)] bg-[var(--color-navy-deep)] pt-14 text-[var(--color-white)] shadow-[0_1.5rem_2.5rem_-1.5rem_var(--color-shadow-strong)] lg:min-h-[29.69rem] lg:border-b-[0.75rem] lg:pl-[4.25rem] lg:pt-[5.6rem]"
-        : "border border-[var(--color-border)] bg-[var(--color-white)] pt-7 text-[var(--color-text)] shadow-[0_0.6rem_1.8rem_-0.4rem_rgba(3,10,31,0.18)] lg:min-h-[28.625rem] lg:pr-[2.25rem] lg:pt-[2.5rem]"
+        : "border border-[var(--color-border)] bg-[var(--color-white)] pt-7 text-[var(--color-text)] shadow-[0_0.6rem_1.8rem_-0.4rem_var(--color-shadow-card-soft)] lg:min-h-[28.625rem] lg:pr-[2.25rem] lg:pt-[2.5rem]"
     } ${className}`}
   >
     {featured ? (
