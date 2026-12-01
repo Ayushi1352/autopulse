@@ -102,12 +102,12 @@ export const Header = ({ data, company }: { data?: HeaderData; company: CompanyD
                     href={item.url}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
-                    aria-label={`${item.title}: ${item.text.replace(/\n/g, " ")}`}
+                    aria-label={`${item.title}: ${item.lines.join(" ")}`}
                     tabIndex={compact ? -1 : undefined}
                     className="flex items-center gap-[0.6rem] whitespace-nowrap font-display text-[1.08rem] font-normal leading-none text-[var(--color-white)] transition-colors hover:text-[var(--color-orange-bright)]"
                   >
                     <Icon name={item.icon} className="size-[1.4rem]" />
-                    {item.topbarText ?? item.text.replace(/\n/g, " ")}
+                    {item.topbarText ?? item.lines.join(" ")}
                   </a>
                 </li>
               </Fragment>

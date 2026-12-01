@@ -29,7 +29,7 @@ export interface ContactItem {
   id: string;
   icon: string;
   title: string;
-  text: string;
+  lines: string[];
   url: string;
   topbarText?: string;
 }
@@ -96,9 +96,11 @@ export interface AboutData {
   primaryImageAlt: string;
   secondaryImage: string;
   secondaryImageAlt: string;
-  experienceIcon: string;
-  experienceValue: string;
-  experienceText: string;
+  badge: {
+    icon: string;
+    value: string;
+    label: string;
+  };
   tabsLabel: string;
   tabs: AboutTab[];
 }

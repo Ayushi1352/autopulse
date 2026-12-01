@@ -30,10 +30,10 @@ export const AboutSection = ({ data }: { data?: AboutData }) => {
           {/* the orange dots sit over the edge of the tall photo, like in the design */}
           <DotGrid className="pointer-events-none absolute inset-0 size-full text-[var(--color-orange)]" />
           <div className="absolute left-[42.23%] top-[62.26%] flex h-[21.8%] w-[48.04%] items-center gap-[2.1cqw] rounded-[1.8cqw] bg-[var(--color-white)] pl-[3.35cqw] shadow-[0_1.2cqw_3cqw_-1.2cqw_var(--color-shadow-strong)]">
-            <Icon name={data.experienceIcon} className="w-[13.5cqw] shrink-0 text-[var(--color-orange)]" />
+            <Icon name={data.badge.icon} className="w-[13.5cqw] shrink-0 text-[var(--color-orange)]" />
             <p className="flex flex-col">
-              <span className="font-heading text-[6.9cqw] font-extrabold leading-none text-[var(--color-ink)]">{data.experienceValue}</span>
-              <span className="mt-[1.1cqw] whitespace-nowrap font-sans text-[2.57cqw] font-semibold leading-none text-[var(--color-ink)]">{data.experienceText}</span>
+              <span className="font-heading text-[6.9cqw] font-extrabold leading-none text-[var(--color-ink)]">{data.badge.value}</span>
+              <span className="mt-[1.1cqw] whitespace-nowrap font-sans text-[2.57cqw] font-semibold leading-none text-[var(--color-ink)]">{data.badge.label}</span>
             </p>
           </div>
         </div>
