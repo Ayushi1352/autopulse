@@ -4,14 +4,8 @@ import { scrollMargin, sectionGapBottom, sectionSpaceTop, sidePadding } from "@/
 import { Icon } from "@/components/ui/Icon";
 import { BookingForm } from "@/components/sections/BookingForm";
 
-type Props = {
-  data?: BookingData;
-  /** choices of the form's service list (built in app/page.tsx from the Services section) */
-  serviceOptions: string[];
-};
-
 /** Orange car between two navy lines, the centred title and text, then the booking form; the footer follows after the whole gap between sections */
-export const BookingSection = ({ data, serviceOptions }: Props) => {
+export const BookingSection = ({ data }: { data?: BookingData }) => {
   if (!data) return null;
   const line = <span aria-hidden="true" className="h-[0.15rem] w-10 shrink-0 bg-[var(--color-navy)] sm:w-14 lg:h-[0.2rem] lg:w-[4.75rem]" />;
 
@@ -33,7 +27,7 @@ export const BookingSection = ({ data, serviceOptions }: Props) => {
             </p>
           </div>
 
-          <BookingForm data={data} serviceOptions={serviceOptions} />
+          <BookingForm data={data} />
         </div>
       </div>
     </section>

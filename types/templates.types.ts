@@ -25,15 +25,12 @@ export interface LinkItem {
 export interface SocialLink extends LinkItem {
   icon: string;
 }
-
-/** A phone number, e-mail or address with its icon (shared by the header's top bar and the contact card) */
 export interface ContactItem {
   id: string;
   icon: string;
   title: string;
-  lines: string[];
+  text: string;
   url: string;
-  /** shorter text for the header's top bar (the address as just its city); the lines are used without it */
   topbarText?: string;
 }
 
@@ -42,19 +39,16 @@ export interface CompanyData {
   logoAlt: string;
   logoWidth: number;
   logoHeight: number;
-  /** the business's phone, e-mail and address, written once for the whole site */
   contactItems: ContactItem[];
   socialLinks: SocialLink[];
 }
 
 export interface FooterData {
-  /** the footer's own white logo (with "Automotive Services" under it), as in the design */
   logo: string;
   logoWidth: number;
   logoHeight: number;
   logoUrl: string;
   homeLabel: string;
-  /** "\n" starts a new line (kept from 1024px up) */
   description: string;
   navLabel: string;
   links: LinkItem[];
@@ -74,18 +68,11 @@ export interface HeaderData {
   openMenuLabel: string;
   closeMenuLabel: string;
 }
-
-/** A section title: the words before the highlighted (orange) words, the highlighted words, and any words after them */
-export interface SplitTitle {
-  titleTop: string;
-  titleAccent: string;
-  titleEnd?: string;
-}
-
-export interface HeroData extends SplitTitle {
+export interface HeroData {
   id: string;
   label: string;
-  /** "\n" starts a new line (kept from 1024px up) */
+  titleTop: string;
+  titleAccent: string;
   description: string;
   image: string;
   imageAlt: string;
@@ -93,27 +80,22 @@ export interface HeroData extends SplitTitle {
 
 export interface AboutTab {
   id: string;
-  /** icon on the tab button */
   icon: string;
   label: string;
-  /** icon in the round badge of the open tab's card */
   contentIcon: string;
   title: string;
-  /** "\n" starts a new line (kept from 1024px up) */
   text: string;
 }
 
 export interface AboutData {
   id: string;
   label: string;
-  /** "\n" starts a new line (kept from 1024px up) */
   title: string;
-  /** "\n" starts a new line (kept from 1024px up) */
   description: string;
-  image: string;
-  imageAlt: string;
-  sideImage: string;
-  sideImageAlt: string;
+  primaryImage: string;
+  primaryImageAlt: string;
+  secondaryImage: string;
+  secondaryImageAlt: string;
   experienceIcon: string;
   experienceValue: string;
   experienceText: string;
@@ -131,7 +113,6 @@ export interface ServiceCard {
   id: string;
   icon: string;
   title: string;
-  /** "\n" starts a new line (kept from 1024px up) */
   text: string;
   image: string;
   imageAlt: string;
@@ -141,14 +122,11 @@ export interface ServicesData {
   id: string;
   label: string;
   title: string;
-  /** "\n" starts a new line (kept from 1024px up) */
   description: string;
-  /** link of every service in the list (the booking form, with that service chosen) */
   listUrl: string;
   listLabel: string;
   items: ServiceListItem[];
   cards: ServiceCard[];
-  /** "Show service {number}" */
   pageLabel: string;
 }
 
@@ -156,17 +134,18 @@ export interface WhyPoint {
   id: string;
   icon: string;
   title: string;
-  /** "\n" starts a new line (kept from 1024px up) */
   text: string;
 }
 
-export interface WhyData extends SplitTitle {
+export interface WhyData {
   id: string;
   label: string;
+  titleTop: string;
+  titleAccent: string;
+  titleEnd: string;
   description: string;
   image: string;
   imageAlt: string;
-  /** the first half is shown on the left of the photo, the rest on the right */
   points: WhyPoint[];
 }
 
@@ -174,7 +153,6 @@ export interface ProcessStep {
   id: string;
   icon: string;
   title: string;
-  /** "\n" starts a new line (kept from 1024px up) */
   text: string;
 }
 
@@ -201,22 +179,22 @@ export interface TestimonialItem {
   id: string;
   name: string;
   location: string;
-  /** opening words shown in bold before the quote (optional) */
   highlight?: string;
-  /** "\n" starts a new line (kept from 1024px up) */
   quote: string;
   image: string;
   stars: number;
 }
 
-export interface TestimonialsData extends SplitTitle {
+export interface TestimonialsData {
   id: string;
   label: string;
+  titleTop: string;
+  titleAccent: string;
+  titleEnd: string;
   description: string;
   ratingLabel: string;
   previousLabel: string;
   nextLabel: string;
-  /** "Show testimonial {number}" */
   dotLabel: string;
   items: TestimonialItem[];
 }
@@ -224,22 +202,24 @@ export interface TestimonialsData extends SplitTitle {
 export interface FaqItem {
   id: string;
   question: string;
-  /** "\n" starts a new line (kept from 1024px up) */
   answer: string;
 }
 
-export interface FaqData extends SplitTitle {
+export interface FaqData {
   id: string;
   label: string;
+  titleTop: string;
+  titleAccent: string;
   image: string;
   imageAlt: string;
   items: FaqItem[];
 }
 
-export interface ContactData extends SplitTitle {
+export interface ContactData {
   id: string;
   label: string;
-  /** "\n" starts a new line (kept from 1024px up) */
+  titleTop: string;
+  titleAccent: string;
   description: string;
   image: string;
   imageAlt: string;
@@ -250,9 +230,11 @@ export interface FormField {
   icon: string;
 }
 
-export interface BookingData extends SplitTitle {
+export interface BookingData {
   id: string;
   icon: string;
+  titleTop: string;
+  titleAccent: string;
   description: string;
   fields: {
     name: FormField;
@@ -263,8 +245,7 @@ export interface BookingData extends SplitTitle {
     time: FormField;
     message: FormField;
   };
-  /** choices after the service names in the service list */
-  extraServices: string[];
+  serviceOptions: string[];
   timeOptions: string[];
   button: string;
   sending: string;

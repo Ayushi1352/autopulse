@@ -41,7 +41,7 @@ export const ContactSection = ({ data, company }: { data?: ContactData; company:
                       href={item.url}
                       target={external ? "_blank" : undefined}
                       rel={external ? "noopener noreferrer" : undefined}
-                      aria-label={`${item.title}: ${item.lines.join(" ")}`}
+                      aria-label={`${item.title}: ${item.text.replace(/\n/g, " ")}`}
                       className="group flex items-center"
                     >
                       <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-[var(--color-white)] text-[var(--color-orange)] transition-[transform,background-color,color] duration-300 group-hover:scale-105 group-hover:bg-[var(--color-orange)] group-hover:text-[var(--color-white)] sm:size-12 lg:size-[4.15rem] lg:rounded-[0.75rem]">
@@ -51,7 +51,7 @@ export const ContactSection = ({ data, company }: { data?: ContactData; company:
                       <span className="ml-3.5 min-w-0 break-words text-[var(--color-white)] lg:ml-[1.4rem]">
                         <span className="block font-sans text-[1rem] font-bold leading-tight lg:text-[1.4rem] lg:leading-none">{item.title}</span>
                         <span className="mt-0.5 block font-sans text-[0.9rem] leading-[1.45] transition-colors group-hover:text-[var(--color-orange-bright)] sm:text-[0.95rem] lg:mt-[0.35rem] lg:text-[1.3rem] lg:leading-[1.65rem]">
-                          {item.lines.map((line) => (
+                          {item.text.split("\n").map((line) => (
                             <span key={line} className="block lg:whitespace-nowrap">
                               {line}
                             </span>

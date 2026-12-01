@@ -22,10 +22,10 @@ export const AboutSection = ({ data }: { data?: AboutData }) => {
         */}
         <div data-reveal className="relative aspect-[895/734] w-full shrink-0 [container-type:inline-size] order-2 lg:order-1 lg:w-[55.94rem]">
           <div className="absolute left-[11.955%] top-0 h-full w-[54.64%] overflow-hidden rounded-[2.2cqw]">
-            <Image src={data.image} alt={data.imageAlt} fill quality={95} sizes="(min-width: 1024px) 26vw, (min-width: 640px) 24rem, 52vw" className="object-cover object-center" />
+            <Image src={data.primaryImage} alt={data.primaryImageAlt} fill quality={95} sizes="(min-width: 1024px) 26vw, (min-width: 640px) 24rem, 52vw" className="object-cover object-center" />
           </div>
           <div className="absolute left-[68.6%] top-[20.71%] h-[52.32%] w-[31.5%] overflow-hidden rounded-[1.8cqw]">
-            <Image src={data.sideImage} alt={data.sideImageAlt} fill quality={95} sizes="(min-width: 1024px) 15vw, (min-width: 640px) 14rem, 30vw" className="object-cover object-center" />
+            <Image src={data.secondaryImage} alt={data.secondaryImageAlt} fill quality={95} sizes="(min-width: 1024px) 15vw, (min-width: 640px) 14rem, 30vw" className="object-cover object-center" />
           </div>
           {/* the orange dots sit over the edge of the tall photo, like in the design */}
           <DotGrid className="pointer-events-none absolute inset-0 size-full text-[var(--color-orange)]" />

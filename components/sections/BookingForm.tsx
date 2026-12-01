@@ -90,7 +90,7 @@ const SelectField = ({ name, field: data, options, value, onChange }: SelectProp
 );
 
 /** The "Book a Service" form; dummy submit with a thank-you message in place of the button */
-export const BookingForm = ({ data, serviceOptions }: { data: BookingData; serviceOptions: string[] }) => {
+export const BookingForm = ({ data }: { data: BookingData }) => {
   const submit = useDummySubmit();
   // the chosen service belongs to one round of the form, so it is cleared with the rest of the form after a send
   const [chosen, setChosen] = useState({ round: 0, service: "" });
@@ -114,7 +114,7 @@ export const BookingForm = ({ data, serviceOptions }: { data: BookingData; servi
       <Field name="phone" type="tel" field={fields.phone} autoComplete="tel" />
       <Field name="email" type="email" field={fields.email} autoComplete="email" />
       <DateField name="date" field={fields.date} />
-      <SelectField name="service" field={fields.service} options={serviceOptions} value={service} onChange={setService} />
+      <SelectField name="service" field={fields.service} options={data.serviceOptions} value={service} onChange={setService} />
       <SelectField name="time" field={fields.time} options={data.timeOptions} />
       <label className="relative block w-full min-w-0 sm:col-span-2">
         <Icon name={fields.message.icon} className={`${iconClass} top-2.5 lg:top-[0.65rem]`} strokeWidth={2} />

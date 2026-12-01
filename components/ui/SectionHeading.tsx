@@ -1,5 +1,3 @@
-import type { SplitTitle } from "@/types/templates.types";
-
 /*
   Sizes from 1024px up are taken from the 1920px design: 1 design pixel = 0.0625rem
   (the root font is 100vw / 120 there, at most 16px, so a 1920px screen shows the design 1:1).
@@ -56,7 +54,7 @@ export const TitleWords = ({
   topClassName = "",
   accentClassName = "",
 }: {
-  data: SplitTitle;
+  data: { titleTop: string; titleAccent: string; titleEnd?: string };
   topClassName?: string;
   accentClassName?: string;
 }) => (

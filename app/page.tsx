@@ -13,11 +13,6 @@ import { BookingSection } from "@/components/sections/BookingSection";
 const templateData: AutoPulseTemplateData = rawData;
 const sectionData = templateData.categories.Automotive.sections;
 const commonData = templateData.common;
-const servicesData = sectionData.Services?.variants?.AutomotiveServices1;
-const bookingData = sectionData.Booking?.variants?.AutomotiveBooking1;
-
-// The form's service list: every service of the Services list, then the form's own extra choices ("Other" …)
-const serviceOptions = [...(servicesData?.items ?? []).map((item) => item.title), ...(bookingData?.extraServices ?? [])];
 
 /*
   One landing page, sections in the order of the design. Each section's id (templates.json) matches the
@@ -28,13 +23,13 @@ export default function Home() {
     <main className="flex-1">
       <HeroSection data={sectionData.Hero?.variants?.AutomotiveHero1} />
       <AboutSection data={sectionData.About?.variants?.AutomotiveAbout1} />
-      <ServicesSection data={servicesData} />
+      <ServicesSection data={sectionData.Services?.variants?.AutomotiveServices1} />
       <WhySection data={sectionData.Why?.variants?.AutomotiveWhy1} />
       <ProcessSection data={sectionData.Process?.variants?.AutomotiveProcess1} />
       <TestimonialsSection data={sectionData.Testimonials?.variants?.AutomotiveTestimonials1} />
       <FaqSection data={sectionData.Faq?.variants?.AutomotiveFaq1} />
       <ContactSection data={sectionData.Contact?.variants?.AutomotiveContact1} company={commonData.company} />
-      <BookingSection data={bookingData} serviceOptions={serviceOptions} />
+      <BookingSection data={sectionData.Booking?.variants?.AutomotiveBooking1} />
     </main>
   );
 }

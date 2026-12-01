@@ -24,21 +24,21 @@
           "id": "phone",
           "icon": "FaPhoneAlt",
           "title": "Call Us",
-          "lines": ["+1 0000000000"],
+          "text": "+1 0000000000",
           "url": "tel:+10000000000"
         },
         {
           "id": "email",
           "icon": "FaEnvelope",
           "title": "Email Us",
-          "lines": ["info@xyz.com"],
+          "text": "info@xyz.com",
           "url": "mailto:info@xyz.com"
         },
         {
           "id": "location",
           "icon": "FaMapMarkerAlt",
           "title": "Our Location",
-          "lines": ["1234 Auto Drive, Dallas, TX 75201,", "United States"],
+          "text": "1234 Auto Drive, Dallas, TX 75201,\nUnited States",
           "url": "https://www.google.com/maps/search/?api=1&query=1234+Auto+Drive+Dallas+TX+75201",
           "topbarText": "Dallas, USA"
         }
@@ -194,10 +194,10 @@
               "label": "About Us",
               "title": "Your Trusted Partner for\nComplete Car Repair & Service",
               "description": "At AutoPulse, we are passionate about keeping your vehicle in top\ncondition. With skilled technicians, modern tools, and a customer-first\napproach, we deliver reliable, high-quality car repair and maintenance\nservices you can trust.",
-              "image": "/images/about-mechanic-v3.webp",
-              "imageAlt": "Smiling AutoPulse technician with folded arms in the workshop",
-              "sideImage": "/images/about-engine-check-v3.webp",
-              "sideImageAlt": "Technician servicing the engine of a car",
+              "primaryImage": "/images/about-mechanic-v3.webp",
+              "primaryImageAlt": "Smiling AutoPulse technician with folded arms in the workshop",
+              "secondaryImage": "/images/about-engine-check-v3.webp",
+              "secondaryImageAlt": "Technician servicing the engine of a car",
               "experienceIcon": "ApCarGear",
               "experienceValue": "10+",
               "experienceText": "Years of Experience",
@@ -538,7 +538,16 @@
                   "icon": "TbMessage"
                 }
               },
-              "extraServices": ["General Car Service", "Other"],
+              "serviceOptions": [
+                "Engine Repair",
+                "Oil Change & Filters",
+                "Brake Service",
+                "AC & Heating Repair",
+                "Tire & Wheel Services",
+                "Battery & Electrical",
+                "General Car Service",
+                "Other"
+              ],
               "timeOptions": [
                 "09:00 AM – 11:00 AM",
                 "11:00 AM – 01:00 PM",
