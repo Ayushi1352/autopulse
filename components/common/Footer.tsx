@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import Image from "next/image";
-import type { CompanyData, FooterData } from "@/types/templates.types";
+import type { CompanyData, FooterData, LinkItem } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { fill } from "@/components/ui/text";
 
@@ -20,7 +20,7 @@ const FadeLine = ({ toLeft = false }: { toLeft?: boolean }) => (
 
 // Everything centred on navy: the white logo, two lines of text, the links with orange bars between them,
 // the social squares, a line with the orange car in its middle, and the copyright.
-export const Footer = async ({ data, company }: { data?: FooterData; company: CompanyData }) => {
+export const Footer = async ({ data, company, links = [] }: { data?: FooterData; company: CompanyData; links?: LinkItem[] }) => {
   if (!data) return null;
   const copyright = fill(data.copyrightText, { year: await currentYear() });
 
@@ -28,10 +28,10 @@ export const Footer = async ({ data, company }: { data?: FooterData; company: Co
     <footer className="bg-[var(--color-navy-footer)] px-4 pb-6 pt-10 text-center text-[var(--color-white)] sm:px-6 md:px-8 lg:px-[6rem] lg:pb-[1.75rem] lg:pt-[2.25rem]">
       <a href={data.logoUrl} aria-label={data.homeLabel} className="inline-block">
         <Image
-          src={data.logo}
+          src={company.logoLight}
           alt={company.logoAlt}
-          width={data.logoWidth}
-          height={data.logoHeight}
+          width={company.logoLightWidth}
+          height={company.logoLightHeight}
           quality={90}
           sizes="(min-width: 1024px) 18vw, 220px"
           className="h-auto w-[13rem] sm:w-[15rem] lg:w-[20rem]"
@@ -44,7 +44,7 @@ export const Footer = async ({ data, company }: { data?: FooterData; company: Co
 
       <nav aria-label={data.navLabel} className="mt-6 lg:mt-[1.85rem]">
         <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 sm:gap-x-6 lg:gap-x-[2rem]">
-          {data.links.map((link, index) => (
+          {data.linkIds.flatMap((id) => links.filter((link) => link.id === id)).map((link, index) => (
             <Fragment key={link.id}>
               {index > 0 && <li aria-hidden="true" className="h-4 w-[0.125rem] bg-[var(--color-orange-bright)] max-sm:hidden lg:h-[1.2rem] lg:w-[0.15rem]" />}
               <li>
@@ -61,7 +61,7 @@ export const Footer = async ({ data, company }: { data?: FooterData; company: Co
       </nav>
 
       <ul aria-label={data.socialLabel} className="mt-6 flex justify-center gap-3 lg:mt-[2.5rem] lg:gap-[0.95rem]">
-        {company.socialLinks.map((link) => (
+        {data.socialLinks.map((link) => (
           <li key={link.id}>
             <a
               href={link.url}

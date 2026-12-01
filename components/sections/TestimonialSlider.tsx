@@ -124,7 +124,7 @@ export const TestimonialSlider = ({ data }: { data: TestimonialsData }) => {
               <button
                 key={item.id}
                 type="button"
-                aria-label={fill(data.dotLabel, { number: n + 1 })}
+                aria-label={fill(data.showLabel, { number: n + 1 })}
                 aria-current={n === start ? "true" : undefined}
                 onClick={() => setIndex((n + offset) % count)}
                 className={`size-3.5 rounded-full transition-colors duration-300 lg:size-[1.5rem] ${n === start ? "bg-[var(--color-orange)]" : "bg-[var(--color-dot)] hover:bg-[var(--color-orange)]"}`}

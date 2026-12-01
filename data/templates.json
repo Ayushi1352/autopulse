@@ -19,6 +19,9 @@
       "logoAlt": "AutoPulse Automotive Services",
       "logoWidth": 1628,
       "logoHeight": 657,
+      "logoLight": "/images/autopulse-logo-footer.webp",
+      "logoLightWidth": 440,
+      "logoLightHeight": 182,
       "contactItems": [
         {
           "id": "phone",
@@ -49,7 +52,22 @@
           "url": "https://www.google.com/maps/search/?api=1&query=1234+Auto+Drive+Dallas+TX+75201",
           "topbarText": "Dallas, USA"
         }
+      ]
+    },
+    "Footer": {
+      "logoUrl": "#home",
+      "homeLabel": "AutoPulse — back to top",
+      "description": "Your trusted partner for complete car care, maintenance, and repair services\nwith quality, transparency, and expert support.",
+      "navLabel": "Footer",
+      "linkIds": [
+        "home",
+        "about-us",
+        "services",
+        "why-choose-us",
+        "faqs",
+        "contact-us"
       ],
+      "socialLabel": "Follow AutoPulse",
       "socialLinks": [
         {
           "id": "facebook",
@@ -75,49 +93,7 @@
           "label": "AutoPulse on YouTube",
           "url": "https://www.youtube.com/"
         }
-      ]
-    },
-    "Footer": {
-      "logo": "/images/autopulse-logo-footer.webp",
-      "logoWidth": 440,
-      "logoHeight": 182,
-      "logoUrl": "#home",
-      "homeLabel": "AutoPulse — back to top",
-      "description": "Your trusted partner for complete car care, maintenance, and repair services\nwith quality, transparency, and expert support.",
-      "navLabel": "Footer",
-      "links": [
-        {
-          "id": "home",
-          "label": "Home",
-          "url": "#home"
-        },
-        {
-          "id": "about-us",
-          "label": "About Us",
-          "url": "#about"
-        },
-        {
-          "id": "services",
-          "label": "Our Services",
-          "url": "#services"
-        },
-        {
-          "id": "why-choose-us",
-          "label": "Why Choose Us",
-          "url": "#why-us"
-        },
-        {
-          "id": "faqs",
-          "label": "FAQs",
-          "url": "#faqs"
-        },
-        {
-          "id": "contact-us",
-          "label": "Contact Us",
-          "url": "#contact"
-        }
       ],
-      "socialLabel": "Follow AutoPulse",
       "copyrightText": "© {year} AutoPulse. All Rights Reserved. Powered by Lestow."
     }
   },
@@ -426,7 +402,7 @@
               "ratingLabel": "{stars} out of 5 stars",
               "previousLabel": "Previous testimonial",
               "nextLabel": "Next testimonial",
-              "dotLabel": "Show testimonial {number}",
+              "showLabel": "Show testimonial {number}",
               "items": [
                 {
                   "id": "rohit",

@@ -39,20 +39,20 @@ export interface CompanyData {
   logoAlt: string;
   logoWidth: number;
   logoHeight: number;
+  logoLight: string;
+  logoLightWidth: number;
+  logoLightHeight: number;
   contactItems: ContactItem[];
-  socialLinks: SocialLink[];
 }
 
 export interface FooterData {
-  logo: string;
-  logoWidth: number;
-  logoHeight: number;
   logoUrl: string;
   homeLabel: string;
   description: string;
   navLabel: string;
-  links: LinkItem[];
+  linkIds: string[];
   socialLabel: string;
+  socialLinks: SocialLink[];
   copyrightText: string;
 }
 
@@ -197,7 +197,7 @@ export interface TestimonialsData {
   ratingLabel: string;
   previousLabel: string;
   nextLabel: string;
-  dotLabel: string;
+  showLabel: string;
   items: TestimonialItem[];
 }
 
